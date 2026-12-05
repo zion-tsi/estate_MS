@@ -1,0 +1,61 @@
+require("dotenv").config();
+
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+
+const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+const agencyRoutes = require("./routes/agencyRoutes");
+const adminAgencyRoutes = require("./routes/adminAgencyRoutes");
+const { notFound, errorHandler } = require("./middleware/errorMiddleware");
+
+const app = express();
+
+const allowedOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(",").map((origin) => origin.trim()).filter(Boolean)
+  : process.env.NODE_ENV !== "production";
+
+app.use(helmet());
+app.use(cors({ origin: allowedOrigins }));
+app.use(express.json({ limit: "1mb" }));
+app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+
+app.get("/", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Real Estate Marketplace API is running",
+  });
+});
+
+app.use("/api/auth", authRoutes);
+app.use("/api/agencies", agencyRoutes);
+app.use("/api/admin/agencies", adminAgencyRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 5000;
+
+async function startServer() {
+  try {
+    if (!process.env.MONGO_URI) {
+      throw new Error("MONGO_URI is missing from the environment");
+    }
+    if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+      throw new Error("Set JWT_SECRET in .env to a random value of at least 32 characters");
+    }
+
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+      console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
+    });
+  } catch (error) {
+    console.error(`Server startup failed: ${error.message}`);
+    process.exit(1);
+  }
+}
+
+startServer();
