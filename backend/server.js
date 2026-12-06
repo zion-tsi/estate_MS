@@ -19,6 +19,16 @@ const contractRoutes = require("./routes/contractRoutes");
 const adminDealRoutes = require("./routes/adminDealRoutes");
 const conversationRoutes = require("./routes/conversationRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
+const favoriteRoutes = require("./routes/favoriteRoutes");
+const savedSearchRoutes = require("./routes/savedSearchRoutes");
+const documentRoutes = require("./routes/documentRoutes");
+const verificationRoutes = require("./routes/verificationRoutes");
+const adminVerificationRoutes = require("./routes/adminVerificationRoutes");
+const adminUserRoutes = require("./routes/adminUserRoutes");
+const adminAuditRoutes = require("./routes/adminAuditRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
+
+const auditRequestMiddleware = require("./middleware/auditRequestMiddleware");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 const app = express();
@@ -31,6 +41,8 @@ app.use(helmet());
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
+
+app.use("/api", auditRequestMiddleware);
 
 app.get("/", (_req, res) => {
   res.status(200).json({ success: true, message: "Real Estate Marketplace API is running" });
@@ -50,6 +62,16 @@ app.use("/api/contracts", contractRoutes);
 app.use("/api/admin/deals", adminDealRoutes);
 app.use("/api/conversations", conversationRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/favorites", favoriteRoutes);
+app.use("/api/saved-searches", savedSearchRoutes);
+app.use("/api/documents", documentRoutes);
+app.use("/api/verifications", verificationRoutes);
+
+app.use("/api/admin/verifications", adminVerificationRoutes);
+app.use("/api/admin/users", adminUserRoutes);
+app.use("/api/admin/audit-logs", adminAuditRoutes);
+
+app.use("/api/dashboard", dashboardRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
