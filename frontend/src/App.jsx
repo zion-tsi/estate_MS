@@ -1,122 +1,59 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { BrowserRouter, Navigate, Route, Routes, Link } from 'react-router-dom';
+import { AuthProvider } from './auth/AuthContext';
+import ProtectedRoute from './auth/ProtectedRoute';
+import SiteLayout from './layouts/SiteLayout';
+import DashboardLayout from './layouts/DashboardLayout';
+import HomePage from './pages/HomePage';
+import ListingsPage from './pages/ListingsPage';
+import ListingDetailPage from './pages/ListingDetailPage';
+import { LoginPage, RegisterPage } from './pages/AuthPages';
+import DashboardHome from './dashboard/DashboardHome';
+import AdminDashboard from './dashboard/AdminDashboard';
+import NewPropertyPage from './dashboard/PropertyManagementPages';
+import { AgenciesPage, FavoritesPage, MessagesPage, NotificationsPage, ResourcePage, SavedSearchesPage } from './dashboard/DataPages';
+import './index.css';
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function NotFoundPage() {
+  return <div className="container not-found"><span className="eyebrow eyebrow-dark">404 · PAGE NOT FOUND</span><h1>This page isn't on the map.</h1><p>The page may have moved, or the address may be incorrect.</p><Link className="button button-primary" to="/">Return home</Link></div>;
 }
 
-export default App
+function AppRoutes() {
+  return <Routes>
+    <Route element={<SiteLayout />}>
+      <Route index element={<HomePage />} />
+      <Route path="listings" element={<ListingsPage />} />
+      <Route path="listings/:listingId" element={<ListingDetailPage />} />
+      <Route path="login" element={<LoginPage />} />
+      <Route path="register" element={<RegisterPage />} />
+
+      <Route element={<ProtectedRoute />}>
+        <Route path="dashboard" element={<DashboardLayout />}>
+          <Route index element={<DashboardHome />} />
+          <Route path="favorites" element={<FavoritesPage />} />
+          <Route path="saved-searches" element={<SavedSearchesPage />} />
+          <Route path="inquiries" element={<ResourcePage kind="inquiries" />} />
+          <Route path="viewings" element={<ResourcePage kind="viewings" />} />
+          <Route path="offers" element={<ResourcePage kind="offers" />} />
+          <Route path="deals" element={<ResourcePage kind="deals" />} />
+          <Route path="messages" element={<MessagesPage />} />
+          <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="agencies" element={<AgenciesPage />} />
+          <Route element={<ProtectedRoute roles={['seller']} />}>
+            <Route path="properties" element={<ResourcePage kind="properties" />} />
+            <Route path="listings" element={<ResourcePage kind="listings" />} />
+            <Route path="new-property" element={<NewPropertyPage />} />
+            <Route path="offers-received" element={<ResourcePage kind="offersReceived" />} />
+          </Route>
+          <Route element={<ProtectedRoute admin />}>
+            <Route path="admin" element={<AdminDashboard />} />
+          </Route>
+        </Route>
+      </Route>
+      <Route path="*" element={<NotFoundPage />} />
+    </Route>
+  </Routes>;
+}
+
+export default function App() {
+  return <BrowserRouter><AuthProvider><AppRoutes /></AuthProvider></BrowserRouter>;
+}
