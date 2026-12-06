@@ -17,6 +17,8 @@ const offerRoutes = require("./routes/offerRoutes");
 const dealRoutes = require("./routes/dealRoutes");
 const contractRoutes = require("./routes/contractRoutes");
 const adminDealRoutes = require("./routes/adminDealRoutes");
+const conversationRoutes = require("./routes/conversationRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 const app = express();
@@ -46,6 +48,8 @@ app.use("/api/offers", offerRoutes);
 app.use("/api/deals", dealRoutes);
 app.use("/api/contracts", contractRoutes);
 app.use("/api/admin/deals", adminDealRoutes);
+app.use("/api/conversations", conversationRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

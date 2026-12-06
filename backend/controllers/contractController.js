@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const Contract = require("../models/Contract");
+const Deal = require("../models/Deal");
 const User = require("../models/User");
 const httpError = require("../utils/httpError");
 const { makeNumber, paginationFrom } = require("../utils/transactionHelpers");
