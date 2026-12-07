@@ -401,3 +401,120 @@ a.dashboard-stat-card:hover { transform: translateY(-2px); box-shadow: var(--sha
   .record-actions { margin-left: 50px; }
   .pagination-row { gap: 9px; }
 }
+
+
+/* Stage 11.2 — buyer workflow pages */
+.buyer-page-heading { align-items: center; }
+.buyer-toolbar { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin: -5px 0 18px; }
+.buyer-filter-label { display: flex; flex-direction: column; gap: 6px; color: #6e8378; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .7px; }
+.buyer-filter-label select { min-width: 180px; min-height: 38px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #29483c; font-size: 11px; text-transform: none; letter-spacing: 0; }
+.buyer-result-count { color: #87958d; font-size: 10px; }
+.buyer-card-list { display: flex; flex-direction: column; gap: 13px; }
+.buyer-record-card { padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 5px 18px rgba(23,44,43,.025); }
+.buyer-record-top { display: flex; align-items: flex-start; gap: 12px; }
+.buyer-record-icon { flex: 0 0 39px; width: 39px; height: 39px; display: grid; place-items: center; border-radius: 11px; color: #416e59; background: #eaf4ed; }
+.buyer-record-icon-amber { color: #966b34; background: #fbf2e3; }
+.buyer-record-icon-violet { color: #6b5b95; background: #f0edfa; }
+.buyer-record-main { flex: 1; min-width: 0; }
+.buyer-record-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.buyer-record-title-row h3 { margin: 0; color: #29483c; font: 800 13px Manrope,sans-serif; }
+.buyer-record-main > p { margin: 7px 0 6px; color: #687c71; font-size: 11px; line-height: 1.65; }
+.buyer-record-main > small { color: #99a59e; font-size: 9px; }
+.buyer-property-line { display: flex; align-items: center; gap: 10px; margin: 14px 0 0 51px; padding: 10px 11px; border-radius: 8px; background: #f7faf7; }
+.buyer-property-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: #6c927c; background: #e8f2eb; }
+.buyer-property-line > div:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.buyer-property-line strong { color: #456355; font-size: 10px; }
+.buyer-property-line small { color: #8a9990; font-size: 9px; }
+.buyer-property-line .text-link { font-size: 10px; }
+.buyer-record-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 13px 0 0 51px; }
+.buyer-danger-button { color: #a34f54; border-color: #efd7d8; }
+.buyer-danger-button:hover { color: #8d3c42; border-color: #dbaeb1; background: #fff8f8; }
+.buyer-appointment-time { display: inline-flex; align-items: center; gap: 6px; color: #5f7e6b !important; font-weight: 700; }
+.buyer-inline-note { margin: 12px 0 0 51px; padding: 10px 12px; border-left: 2px solid #d1e3d6; background: #f8faf8; }
+.buyer-inline-note strong { color: #617c6d; font-size: 9px; text-transform: uppercase; letter-spacing: .6px; }
+.buyer-inline-note p { margin: 5px 0 0; color: #75867d; font-size: 10px; line-height: 1.6; }
+.buyer-waiting-note, .buyer-action-callout { display: flex; align-items: center; gap: 8px; margin: 12px 0 0 51px; padding: 9px 11px; border-radius: 8px; color: #8a713d; background: #fff9eb; font-size: 10px; }
+.buyer-action-callout { color: #5a7187; background: #eff6fb; }
+.buyer-amount-line { color: #315d49 !important; font: 800 17px Manrope,sans-serif !important; }
+.buyer-negotiation-panel { margin: 15px 0 0 51px; padding: 14px; border: 1px solid #e8eee8; border-radius: 9px; background: #fbfcfa; }
+.buyer-negotiation-panel h4 { margin: 0 0 12px; color: #355849; font: 800 11px Manrope,sans-serif; }
+.buyer-timeline { display: flex; flex-direction: column; gap: 12px; }
+.buyer-timeline-item { display: flex; align-items: flex-start; gap: 10px; position: relative; }
+.buyer-timeline-dot { flex: 0 0 9px; width: 9px; height: 9px; margin-top: 4px; border: 2px solid #fff; border-radius: 50%; background: #79a58a; box-shadow: 0 0 0 1px #b9d2c1; }
+.buyer-timeline-item > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.buyer-timeline-item strong { color: #466555; font-size: 10px; text-transform: capitalize; }
+.buyer-timeline-item small { color: #97a49c; font-size: 8px; }
+.buyer-timeline-item p { margin: 2px 0 0; color: #73847a; font-size: 10px; line-height: 1.55; }
+.buyer-counter-box { margin-top: 17px; padding-top: 14px; border-top: 1px solid #e8eee8; }
+.buyer-inline-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.buyer-counter-form { display: grid; grid-template-columns: 1fr 1.2fr auto; align-items: end; gap: 10px; }
+.buyer-counter-form .form-label { margin: 0; }
+.buyer-counter-form .form-label input, .buyer-counter-form .form-label textarea { font-size: 10px; }
+.buyer-deals-layout { display: grid; grid-template-columns: minmax(245px, .75fr) minmax(0, 1.45fr); gap: 16px; align-items: start; }
+.buyer-deal-list { display: flex; flex-direction: column; gap: 8px; }
+.buyer-deal-option { display: flex; flex-direction: column; align-items: stretch; gap: 7px; width: 100%; padding: 13px; border: 1px solid var(--line); border-radius: 10px; color: inherit; background: #fff; text-align: left; }
+.buyer-deal-option.selected, .buyer-deal-option:hover { border-color: #a9c6b4; background: #f7fbf8; }
+.buyer-deal-option-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.buyer-deal-option-top strong { color: #486556; font-size: 9px; }
+.buyer-deal-option > span { color: #788980; font-size: 10px; line-height: 1.45; }
+.buyer-deal-option > b { color: #315d49; font: 800 15px Manrope,sans-serif; }
+.buyer-deal-option > small { color: #9aa69f; font-size: 8px; }
+.buyer-deal-detail { min-height: 270px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.buyer-detail-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.buyer-detail-heading h2 { margin: 6px 0 4px; color: #29483c; font: 800 18px Manrope,sans-serif; letter-spacing: -.5px; }
+.buyer-detail-heading p { margin: 0; color: #809087; font-size: 10px; }
+.buyer-deal-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; padding: 14px; border-radius: 9px; background: #f6f9f6; }
+.buyer-deal-facts > div { display: flex; flex-direction: column; gap: 5px; }
+.buyer-deal-facts span { color: #94a198; font-size: 8px; text-transform: uppercase; letter-spacing: .6px; font-weight: 800; }
+.buyer-deal-facts strong { color: #426351; font-size: 10px; }
+.buyer-timeline-section, .buyer-contract-section { margin-top: 20px; padding-top: 16px; border-top: 1px solid #edf1ed; }
+.buyer-timeline-section h3, .buyer-section-heading h3 { margin: 0 0 14px; color: #355849; font: 800 12px Manrope,sans-serif; }
+.buyer-section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.buyer-section-heading span { color: #8b9a91; font-size: 9px; }
+.buyer-contract-card { padding: 13px; border: 1px solid #e6ece7; border-radius: 9px; background: #fcfdfb; }
+.buyer-contract-top { display: flex; align-items: center; gap: 10px; }
+.buyer-contract-top > div:nth-child(2) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.buyer-contract-top strong { color: #405f4f; font-size: 10px; }
+.buyer-contract-top small { color: #9aa69f; font-size: 8px; }
+.buyer-contract-terms { margin: 13px 0; padding: 11px; border-radius: 7px; background: #f3f7f3; }
+.buyer-contract-terms strong { color: #5b7668; font-size: 9px; }
+.buyer-contract-terms p { margin: 6px 0 0; color: #75867c; font-size: 10px; line-height: 1.65; white-space: pre-wrap; }
+.buyer-contract-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.buyer-contract-parties > div { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 9px; border: 1px solid #edf1ed; border-radius: 7px; }
+.buyer-contract-parties span { color: #9aa69f; font-size: 8px; text-transform: uppercase; }
+.buyer-contract-parties strong { color: #526d5e; font-size: 9px; }
+.buyer-sign-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e9eee9; }
+.buyer-sign-warning { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; padding: 10px; border-radius: 8px; color: #866c3c; background: #fff8e9; }
+.buyer-sign-warning svg { flex: 0 0 auto; }
+.buyer-sign-warning p { margin: 0; font-size: 9px; line-height: 1.6; }
+.buyer-sign-box .form-label { margin-bottom: 10px; }
+.buyer-confirm-line { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 13px; color: #64796d; font-size: 9px; line-height: 1.5; }
+.buyer-confirm-line input { margin-top: 2px; accent-color: var(--forest); }
+.buyer-signed-note, .buyer-complete-note { display: flex; align-items: center; gap: 8px; margin-top: 13px; padding: 10px; border-radius: 8px; color: #4e8061; background: #eff8f0; font-size: 9px; }
+.buyer-complete-note { align-items: flex-start; margin-top: 16px; padding: 13px; }
+.buyer-complete-note p { margin: 5px 0 0; color: #6c8574; font-size: 9px; line-height: 1.5; }
+.buyer-modal-backdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(13,35,29,.48); }
+.buyer-modal { width: min(100%, 510px); max-height: min(92vh, 750px); overflow-y: auto; padding: 22px; border-radius: 15px; background: #fff; box-shadow: 0 25px 80px rgba(10,30,24,.25); }
+.buyer-modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.buyer-modal-heading h2 { margin: 6px 0; color: #29483c; font: 800 20px Manrope,sans-serif; }
+.buyer-modal-heading p { margin: 0; color: #89968f; font-size: 10px; }
+.buyer-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.buyer-form-note { color: #8b9991; font-size: 9px; line-height: 1.55; }
+.buyer-offer-gate { margin-top: 13px; }
+.buyer-offer-gate p { color: #819087; font-size: 10px; line-height: 1.6; }
+
+@media (max-width: 900px) {
+  .buyer-deals-layout { grid-template-columns: 1fr; }
+  .buyer-deal-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 620px) {
+  .buyer-toolbar { align-items: flex-start; flex-direction: column; }
+  .buyer-filter-label, .buyer-filter-label select { width: 100%; }
+  .buyer-record-card { padding: 13px; }
+  .buyer-property-line, .buyer-record-actions, .buyer-inline-note, .buyer-waiting-note, .buyer-action-callout, .buyer-negotiation-panel { margin-left: 0; }
+  .buyer-counter-form { grid-template-columns: 1fr; }
+  .buyer-deal-list { grid-template-columns: 1fr; }
+  .buyer-contract-parties, .buyer-deal-facts { grid-template-columns: 1fr 1fr; }
+  .buyer-modal { padding: 17px; }
+  .buyer-page-heading { align-items: flex-start; }
+}

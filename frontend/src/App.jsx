@@ -11,6 +11,7 @@ import DashboardHome from './dashboard/DashboardHome';
 import AdminDashboard from './dashboard/AdminDashboard';
 import NewPropertyPage from './dashboard/PropertyManagementPages';
 import { AgenciesPage, FavoritesPage, MessagesPage, NotificationsPage, ResourcePage, SavedSearchesPage } from './dashboard/DataPages';
+import { BuyerInquiriesPage, BuyerViewingsPage, BuyerOffersPage, BuyerDealsPage } from './dashboard/BuyerPages';
 import './index.css';
 
 function NotFoundPage() {
@@ -29,21 +30,26 @@ function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route path="dashboard" element={<DashboardLayout />}>
           <Route index element={<DashboardHome />} />
-          <Route path="favorites" element={<FavoritesPage />} />
-          <Route path="saved-searches" element={<SavedSearchesPage />} />
-          <Route path="inquiries" element={<ResourcePage kind="inquiries" />} />
-          <Route path="viewings" element={<ResourcePage kind="viewings" />} />
-          <Route path="offers" element={<ResourcePage kind="offers" />} />
-          <Route path="deals" element={<ResourcePage kind="deals" />} />
+          <Route path="agencies" element={<AgenciesPage />} />
           <Route path="messages" element={<MessagesPage />} />
           <Route path="notifications" element={<NotificationsPage />} />
-          <Route path="agencies" element={<AgenciesPage />} />
+
+          <Route element={<ProtectedRoute roles={['buyer']} />}>
+            <Route path="favorites" element={<FavoritesPage />} />
+            <Route path="saved-searches" element={<SavedSearchesPage />} />
+            <Route path="inquiries" element={<BuyerInquiriesPage />} />
+            <Route path="viewings" element={<BuyerViewingsPage />} />
+            <Route path="offers" element={<BuyerOffersPage />} />
+            <Route path="deals" element={<BuyerDealsPage />} />
+          </Route>
+
           <Route element={<ProtectedRoute roles={['seller']} />}>
             <Route path="properties" element={<ResourcePage kind="properties" />} />
             <Route path="listings" element={<ResourcePage kind="listings" />} />
             <Route path="new-property" element={<NewPropertyPage />} />
             <Route path="offers-received" element={<ResourcePage kind="offersReceived" />} />
           </Route>
+
           <Route element={<ProtectedRoute admin />}>
             <Route path="admin" element={<AdminDashboard />} />
           </Route>
