@@ -23,4 +23,30 @@ dist-ssr
 *.sln
 *.sw?
 
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+**/dist/
+
+# Uploaded files
 uploads/
+**/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Deployment configuration
+.vercel/
+
+# Operating system
+.DS_Store
+Thumbs.db

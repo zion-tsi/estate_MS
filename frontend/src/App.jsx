@@ -10,7 +10,9 @@ import { LoginPage, RegisterPage } from './pages/AuthPages';
 import DashboardHome from './dashboard/DashboardHome';
 import AdminDashboard from './dashboard/AdminDashboard';
 import NewPropertyPage from './dashboard/PropertyManagementPages';
-import { AgenciesPage, FavoritesPage, MessagesPage, NotificationsPage, ResourcePage, SavedSearchesPage } from './dashboard/DataPages';
+import { FavoritesPage, MessagesPage, NotificationsPage, ResourcePage, SavedSearchesPage } from './dashboard/DataPages';
+import { AgenciesPageComplete, AgencyDashboardPage } from './dashboard/AgencyPages';
+import { AdminAgenciesPage, AdminListingsPage, AdminVerificationsPage, AdminUsersPage, AdminAuditPage } from './dashboard/OperationsPages';
 import { BuyerInquiriesPage, BuyerViewingsPage, BuyerOffersPage, BuyerDealsPage } from './dashboard/BuyerPages';
 import './index.css';
 
@@ -30,7 +32,8 @@ function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route path="dashboard" element={<DashboardLayout />}>
           <Route index element={<DashboardHome />} />
-          <Route path="agencies" element={<AgenciesPage />} />
+          <Route path="agencies" element={<AgenciesPageComplete />} />
+          <Route path="agencies/:agencyId" element={<AgencyDashboardPage />} />
           <Route path="messages" element={<MessagesPage />} />
           <Route path="notifications" element={<NotificationsPage />} />
 
@@ -52,6 +55,11 @@ function AppRoutes() {
 
           <Route element={<ProtectedRoute admin />}>
             <Route path="admin" element={<AdminDashboard />} />
+            <Route path="admin/agencies" element={<AdminAgenciesPage />} />
+            <Route path="admin/listings" element={<AdminListingsPage />} />
+            <Route path="admin/verifications" element={<AdminVerificationsPage />} />
+            <Route path="admin/users" element={<AdminUsersPage />} />
+            <Route path="admin/audit-logs" element={<AdminAuditPage />} />
           </Route>
         </Route>
       </Route>

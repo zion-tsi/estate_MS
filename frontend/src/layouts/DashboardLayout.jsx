@@ -1,5 +1,5 @@
 import { NavLink, Outlet, Link } from 'react-router-dom';
-import { Bell, Bookmark, Building, Building2, CalendarDays, FileText, Heart, Home, LayoutDashboard, LogOut, MessageSquare, Search, Users, Wallet } from 'lucide-react';
+import { Bell, Bookmark, Building, Building2, CalendarDays, FileText, FileCheck, Heart, Home, LayoutDashboard, LogOut, MessageSquare, Search, Users, Wallet } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
 
 const buyerLinks = [
@@ -57,7 +57,7 @@ export default function DashboardLayout() {
         <div className="sidebar-heading sidebar-heading-spaced">ACCOUNT</div>
         <nav className="sidebar-nav">
           {navLink({ to: '/dashboard/agencies', label: 'My agencies', icon: Building })}
-          {isAdmin && navLink({ to: '/dashboard/admin', label: 'Administration', icon: Users })}
+          {isAdmin && <><div className="sidebar-heading sidebar-heading-spaced">PLATFORM ADMIN</div><nav className="sidebar-nav">{navLink({ to: '/dashboard/admin', label: 'Admin overview', icon: Users, end: true })}{navLink({ to: '/dashboard/admin/agencies', label: 'Agency verification', icon: Building2 })}{navLink({ to: '/dashboard/admin/listings', label: 'Listing review', icon: FileText })}{navLink({ to: '/dashboard/admin/verifications', label: 'Verification requests', icon: FileCheck })}{navLink({ to: '/dashboard/admin/users', label: 'User management', icon: Users })}{navLink({ to: '/dashboard/admin/audit-logs', label: 'Audit logs', icon: FileText })}</nav></>}
           <Link to="/listings" className="sidebar-link"><Search size={17} /><span>Explore marketplace</span></Link>
           <button onClick={logout} className="sidebar-link sidebar-logout"><LogOut size={17} /><span>Sign out</span></button>
         </nav>
